@@ -1,0 +1,2 @@
+# Cài APK thử nghiệm
+Chỉ cài sau khi CI build thành công và WFF validator đạt. Trên Watch6 bật Developer options, ADB debugging và Wireless debugging. Dùng Android platform-tools trên máy tính cùng Wi-Fi: `adb pair IP:PORT` (cổng ghép đôi), nhập mã trên đồng hồ; `adb connect IP:PORT` (cổng kết nối); `adb install -r face-debug.apk`. Chọn mặt đồng hồ trong bộ chọn mặt. Tắt Wireless debugging sau khi hoàn tất. Nếu lỗi, lưu log và không coi APK là bản ổn định. Gỡ bằng `adb uninstall vn.trason.hybrid`.

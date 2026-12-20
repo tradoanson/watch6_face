@@ -1,1 +1,1 @@
-XML parse: PASS in original prototype. Android build: NOT RUN. WFF schema: NOT RUN. Device: NOT RUN. Preview: illustrative. Repository assets regenerated from source; not byte-identical to ZIP.
+CI run 50562218015: FAIL, sdkmanager not found (exit 127). Fixed SDK setup and misplaced manifest; added structural checks. New CI result pending. WFF schema and device validation NOT RUN.
