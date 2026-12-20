@@ -1,1 +1,1 @@
-CI #17 50569897861 PASS all automated gates including AOD static check. v0.9.0 device candidate adds unified APK bundle, SHA256, package/version verification and device checklist. CI #18 pending. Device and measured power NOT RUN.
+CI #18 50571363621 PASS v0.9.0 bundle artifact 17343676252; all APK checksums verified. Added Windows installation and local evidence helpers; next CI pending. Scripts not executed on physical devices. Stable release signing and functional device acceptance pending.

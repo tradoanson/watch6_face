@@ -15,3 +15,6 @@ Bật tùy chọn nhà phát triển và wireless debugging trên Watch6. Dùng 
 ## Khôi phục
 Chọn mặt mặc định; adb -s WATCH_SERIAL uninstall vn.trason.hybrid và vn.trason.provider nếu cần. Gỡ app pin trên S24. Tắt wireless debugging sau thử nghiệm.
 Không coi CI PASS là nghiệm thu thiết bị. Chưa có khóa phát hành ổn định; không phát hành v1.0 trước khi nghiệm thu.
+
+## Windows helper scripts
+After extracting the bundle and connecting both devices, run `adb devices`, then `powershell -File .\install-device.ps1 -WatchSerial WATCH_SERIAL -PhoneSerial PHONE_SERIAL`. The helper checks APK hashes and device type, never uninstalls automatically. Installation is not atomic; if a later APK fails, earlier APKs may remain installed. Run `powershell -File .\collect-device.ps1 -WatchSerial WATCH_SERIAL -PhoneSerial PHONE_SERIAL` for local model and version evidence. Review before sharing. No automatic upload or full logcat collection.
