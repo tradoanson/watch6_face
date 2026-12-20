@@ -14,9 +14,15 @@ public class LunarTest {
   check("2025-07-25",1,6,2025,true);
   check("2026-02-17",1,1,2026,false);
   if(!VietnameseLunar.fromInstant(Instant.parse("2026-02-16T17:00:00Z")).equals(new VietnameseLunar.Date(1,1,2026,false)))throw new AssertionError("UTC+7 boundary");
+  VietnameseLunar.Date previous=null;
   for(LocalDate d=LocalDate.of(1900,1,1);d.isBefore(LocalDate.of(2100,1,1));d=d.plusDays(1)){
    var a=VietnameseLunar.fromSolar(d);
    if(a.day()<1||a.day()>30||a.month()<1||a.month()>12)throw new AssertionError(d+" "+a);
+   if(previous!=null){
+    if(a.day()==1){if(previous.day()!=29&&previous.day()!=30)throw new AssertionError("Invalid month length "+d);}
+    else if(a.day()!=previous.day()+1||a.month()!=previous.month()||a.year()!=previous.year()||a.leap()!=previous.leap())throw new AssertionError("Discontinuity "+d+" "+previous+" -> "+a);
+   }
+   previous=a;
   }
   System.out.println("Lunar reference dates, leap months, UTC+7 and range PASS");
  }

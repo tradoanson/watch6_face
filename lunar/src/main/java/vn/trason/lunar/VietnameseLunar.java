@@ -39,7 +39,9 @@ public final class VietnameseLunar {
   public static Date fromSolar(LocalDate date){
     int y=date.getYear();if(y<1900||y>2099)throw new IllegalArgumentException("Supported years 1900–2099");
     int day=jd(date),k=floor((day-2415021.076998695)/SYN),start=moon(k+1);
-    if(start>day)start=moon(k);
+    while(start>day){k--;start=moon(k+1);}
+    while(moon(k+2)<=day){k++;start=moon(k+1);}
+    if(start>day||moon(k+2)<=day)throw new IllegalStateException("Invalid lunar month boundary");
     int a=month11(y),b=a,ly;
     if(a>=start){ly=y;a=month11(y-1);}else{ly=y+1;b=month11(y+1);}
     int diff=floor((start-a)/29.0),m=diff+11;boolean leap=false;

@@ -1,2 +1,1 @@
-v0.2.0 CI #8 50565012887 PASS: layout, WFF2, APK signature and resource-only integrity. Device NOT RUN.
-v0.3.0 candidate: standalone lunar calculation and tests added; CI pending; Wear OS provider not yet implemented.
+v0.2.0 CI #8 PASS. v0.3.0 CI #9 50565720064 FAIL: 2054-05-07 lunar day 0. Initial lunation estimate can be off by more than one candidate; bracket date between consecutive new moons. Added daily continuity and month-length assertions across 1900–2099. CI #10 pending. Provider and device not tested.
