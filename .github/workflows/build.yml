@@ -22,6 +22,7 @@ jobs:
       - run: python tools/check_prototype.py
       - run: python tools/check_wearable_metadata.py
       - run: python tools/check_slot_overlap.py
+      - run: python tools/check_customization.py
       - run: python tools/check_layout.py
       - run: python tools/check_ambient.py
       - name: Test Vietnamese lunar calendar
