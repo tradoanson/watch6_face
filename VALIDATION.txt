@@ -1,1 +1,2 @@
-CI #3 50563319674 at b1a3d14: build, structural checks and artifact upload PASS. Artifact 17339938145. Added mandatory Google WFF validator with SHA-256 verification and APK signature/content checks; new CI pending. Device validation NOT RUN.
+CI #3 50563319674: build and artifact PASS.
+CI #4 50563574124: official WFF validator FAIL: HH:mm violates timeFormatType. Corrected to hh:mm; formatted XML for diagnostic line numbers. CI #5 pending. APK signature and device validation not yet verified.
