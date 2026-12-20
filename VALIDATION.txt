@@ -1,1 +1,1 @@
-CI #13 50567740765 PASS lunar provider build, WFF and face APK integrity. v0.4 candidate phone sender and watch receiver added; CI pending. Shared signing certificate and automatic sync still need verification. Device NOT RUN.
+CI #14 50568599593 PASS all three APK builds and WFF regression. Added unique periodic WorkManager sync, bounded retry, and signing identity gate. CI #15 pending; no physical device test.

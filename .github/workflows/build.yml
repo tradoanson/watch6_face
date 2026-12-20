@@ -36,6 +36,15 @@ jobs:
         with:
           gradle-version: '8.9'
       - run: gradle --no-daemon :face:assembleDebug :provider:assembleDebug :phone:assembleDebug
+      - name: Verify phone and watch provider signing identity
+        run: |
+          set -euo pipefail
+          signer="$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          "$signer" verify --print-certs phone/build/outputs/apk/debug/phone-debug.apk > phone-certs.txt
+          "$signer" verify --print-certs provider/build/outputs/apk/debug/provider-debug.apk > provider-certs.txt
+          grep 'certificate SHA-256 digest:' phone-certs.txt > phone-digest.txt
+          grep 'certificate SHA-256 digest:' provider-certs.txt > provider-digest.txt
+          diff -u phone-digest.txt provider-digest.txt
       - name: Package resource-only APK and sign
         run: |
           apk=face/build/outputs/apk/debug/face-debug.apk
