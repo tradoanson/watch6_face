@@ -1,0 +1,2 @@
+# v0.5 candidate
+Weather: WFF system WEATHER provider requested; availability depends on device and provider. Calendar: NEXT_EVENT system provider retained; requires configured calendar and permissions. Maps: select Google Maps complication from TRA SON provider in slot 8; tap launches installed Maps or shows Vietnamese unavailable message. No location or calendar permission added to TRA SON. Fixed slot 8 child height to match slot. CI and real device verification pending.

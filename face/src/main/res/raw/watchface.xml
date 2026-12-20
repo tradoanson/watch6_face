@@ -184,6 +184,7 @@
 </PartText>
 <ComplicationSlot slotId="6" x="70" y="328" width="85" height="35" supportedTypes="SHORT_TEXT EMPTY">
 <BoundingBox x="0" y="0" width="85" height="35"/>
+<DefaultProviderPolicy defaultSystemProvider="WEATHER" defaultSystemProviderType="SHORT_TEXT"/>
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Complication type="SHORT_TEXT">
 <PartText x="0" y="0" width="85" height="35">
@@ -238,13 +239,13 @@
 </Text>
 </PartText>
 <ComplicationSlot slotId="8" x="155" y="404" width="140" height="20" supportedTypes="SHORT_TEXT EMPTY">
-<BoundingBox x="0" y="0" width="140" height="30"/>
+<BoundingBox x="0" y="0" width="140" height="20"/>
 <DefaultProviderPolicy defaultSystemProvider="APP_SHORTCUT" defaultSystemProviderType="SHORT_TEXT"/>
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Complication type="SHORT_TEXT">
-<PartText x="0" y="0" width="140" height="30">
+<PartText x="0" y="0" width="140" height="20">
 <Text align="CENTER">
-<Font family="SYNC_TO_DEVICE" size="20" color="#FFFFFF">
+<Font family="SYNC_TO_DEVICE" size="14" color="#FFFFFF">
 <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/>
 </Template>
 </Font>
@@ -252,9 +253,9 @@
 </PartText>
 </Complication>
 <Complication type="EMPTY">
-<PartText x="0" y="0" width="140" height="30">
+<PartText x="0" y="0" width="140" height="20">
 <Text align="CENTER">
-<Font family="SYNC_TO_DEVICE" size="18" color="#FFFFFF">—</Font>
+<Font family="SYNC_TO_DEVICE" size="14" color="#FFFFFF">—</Font>
 </Text>
 </PartText>
 </Complication>

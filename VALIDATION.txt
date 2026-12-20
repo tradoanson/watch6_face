@@ -1,1 +1,1 @@
-CI #14 50568599593 PASS all three APK builds and WFF regression. Added unique periodic WorkManager sync, bounded retry, and signing identity gate. CI #15 pending; no physical device test.
+CI #15 50568853667 PASS all three APK builds, signing identity, lunar and WFF regression. v0.5 candidate adds WEATHER default and dedicated Maps tap provider; calendar NEXT_EVENT retained. CI #16 pending; device NOT RUN.

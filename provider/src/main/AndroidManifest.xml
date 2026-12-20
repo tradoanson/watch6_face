@@ -1,5 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 <uses-feature android:name="android.hardware.type.watch"/>
+<queries><package android:name="com.google.android.apps.maps"/></queries>
 <application android:label="TRÀ SƠN Âm lịch">
 <service android:name=".LunarService" android:exported="true" android:label="Âm lịch Việt Nam" android:icon="@android:drawable/ic_menu_my_calendar" android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
 <intent-filter><action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST"/></intent-filter>
@@ -10,6 +11,12 @@
 <intent-filter><action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST"/></intent-filter>
 <meta-data android:name="android.support.wearable.complications.SUPPORTED_TYPES" android:value="SHORT_TEXT"/>
 <meta-data android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS" android:value="900"/>
+</service>
+<activity android:name=".MapsActivity" android:exported="false"/>
+<service android:name=".MapsService" android:exported="true" android:label="Google Maps" android:icon="@android:drawable/ic_dialog_map" android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+<intent-filter><action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST"/></intent-filter>
+<meta-data android:name="android.support.wearable.complications.SUPPORTED_TYPES" android:value="SHORT_TEXT"/>
+<meta-data android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS" android:value="0"/>
 </service>
 </application>
 </manifest>
