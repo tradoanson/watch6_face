@@ -1,1 +1,1 @@
-CI #10 50565906991 PASS lunar core and WFF regression. Added separate Wear OS complication provider and CI artifact; build pending. No device test.
+CI #10 PASS lunar core and WFF. CI #11 50566825801 FAIL :provider:checkDebugAarMetadata because android.useAndroidX is not enabled. Enabled AndroidX in root gradle.properties; no tests removed. CI #12 pending. Provider and device not yet verified.
