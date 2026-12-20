@@ -124,7 +124,7 @@ jobs:
           cp provider/build/outputs/apk/debug/provider-debug.apk handover/TRA-SON-Watch-Provider.apk
           cp phone/build/outputs/apk/debug/phone-debug.apk handover/TRA-SON-Phone.apk
           cp docs/DEVICE_ACCEPTANCE.md handover/README.md
-          cp docs/SIGNING.md docs/HANDOVER.md handover/
+          cp docs/SIGNING.md docs/HANDOVER.md docs/S24_INSTALL.md docs/WEARABLE_ACCEPTANCE.md docs/PERFORMANCE.md handover/
           cp tools/install-device.ps1 tools/collect-device.ps1 handover/
           cp wff-validation.log wff-memory.log handover/
           if [[ -f "$RUNNER_TEMP/stable-signing" ]]; then echo stable > handover/SIGNING.txt; else echo debug > handover/SIGNING.txt; fi
