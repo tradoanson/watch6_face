@@ -1,1 +1,1 @@
-CI #12 50567097918: AndroidX metadata resolved; lunar core, layout, WFF PASS; provider javac FAIL on three unhandled RemoteException calls. Centralized delivery with explicit RemoteException logging; no retries or fabricated data. CI #13 pending. Device NOT RUN.
+CI #13 50567740765 PASS lunar provider build, WFF and face APK integrity. v0.4 candidate phone sender and watch receiver added; CI pending. Shared signing certificate and automatic sync still need verification. Device NOT RUN.

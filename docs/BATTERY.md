@@ -1,0 +1,2 @@
+# v0.4 battery prototype
+Phone and watch provider share applicationId vn.trason.provider and MUST share signing certificate for Data Layer. Install phone APK on S24, provider on Watch6, select Pin điện thoại complication. Phone sends on launch or button; automatic background sync not implemented. Watch requests every 900s; values older than 30 minutes hidden. CI build and same-certificate verification pending; no device test. Data item success is local acceptance, not proof of remote delivery.
