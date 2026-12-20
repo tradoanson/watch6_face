@@ -150,17 +150,17 @@
 </PartText>
 </Complication>
 </ComplicationSlot>
-<PartText x="145" y="332" width="160" height="18">
+<PartText x="155" y="332" width="140" height="18">
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Text align="CENTER">
 <Font family="SYNC_TO_DEVICE" size="14" color="#FFFFFF">ÂM LỊCH</Font>
 </Text>
 </PartText>
-<ComplicationSlot slotId="5" x="145" y="350" width="160" height="35" supportedTypes="SHORT_TEXT EMPTY">
-<BoundingBox x="0" y="0" width="160" height="35"/>
+<ComplicationSlot slotId="5" x="155" y="350" width="140" height="35" supportedTypes="SHORT_TEXT EMPTY">
+<BoundingBox x="0" y="0" width="140" height="35"/>
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Complication type="SHORT_TEXT">
-<PartText x="0" y="0" width="160" height="35">
+<PartText x="0" y="0" width="140" height="35">
 <Text align="CENTER">
 <Font family="SYNC_TO_DEVICE" size="20" color="#FFFFFF">
 <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/>
@@ -170,7 +170,7 @@
 </PartText>
 </Complication>
 <Complication type="EMPTY">
-<PartText x="0" y="0" width="160" height="35">
+<PartText x="0" y="0" width="140" height="35">
 <Text align="CENTER">
 <Font family="SYNC_TO_DEVICE" size="18" color="#FFFFFF">—</Font>
 </Text>

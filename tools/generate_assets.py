@@ -19,11 +19,26 @@ for name,w,h in [('hour',12,65),('minute',6,94)]:
     im=Image.new('RGBA',(w,h))
     ImageDraw.Draw(im).rounded_rectangle((0,0,w-1,h-1),radius=w//2,fill='white')
     im.save(out/(name+'.png'))
+# Static sample preview; never used as live complication data.
+from PIL import ImageFont
+import xml.etree.ElementTree as ET
 preview=Image.new('RGB',(450,450),'black')
 preview.paste(dial,(0,0),dial)
 d=ImageDraw.Draw(preview)
-d.text((190,50),'TRA SON',fill='white')
-d.text((200,140),'07:48',fill='white')
-d.line((225,255,185,270),fill='white',width=8)
-d.line((225,255,225,195),fill='white',width=4)
+scene=ET.parse(out.parent/'raw/watchface.xml').getroot().find('Scene')
+def centered(node, value, size):
+    x,y,w,h=(int(node.get(k)) for k in ('x','y','width','height'))
+    d.text((x+w/2,y+h/2),value,font=ImageFont.truetype("DejaVuSans.ttf",size),fill='white',anchor='mm')
+for node in scene.findall('PartText'):
+    font=node.find('Text/Font')
+    value=font.text if font.find('Template') is None else ('Chủ nhật' if node.get('y')=='61' else '20/12')
+    centered(node,value.strip(),int(font.get('size')))
+centered(scene.find('DigitalClock'),'10:08',64)
+for angle,length,width in [(304,53,12),(48,71,6)]:
+    a=angle*pi/180
+    d.line((225,255,225+length*sin(a),255-length*cos(a)),fill='white',width=width)
+d.ellipse((221,251,229,259),fill='white')
+samples=['76','4520','72%','85%','12/11','28°','09:00','Maps']
+for node,value in zip(scene.findall('ComplicationSlot'),samples):
+    centered(node,value,14 if node.get('slotId')=='8' else 20)
 preview.save(out/'preview.png')
