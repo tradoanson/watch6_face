@@ -46,11 +46,11 @@ assert condition.find('Default//Font').text=='—'
 print('Native weather availability and stale-data fallback PASS')
 
 battery=scene.find("ComplicationSlot[@slotId='4']/DefaultProviderPolicy")
-assert battery.get('primaryProvider')=='vn.trason.provider/vn.trason.provider.BatteryService'
+assert battery.get('primaryProvider')=='vn.trason.provider/vn.trason.provider.NotificationSource'
 assert battery.get('primaryProviderType')=='SHORT_TEXT'
 assert battery.get('defaultSystemProvider')=='EMPTY'
 assert battery.get('defaultSystemProviderType')=='EMPTY'
-print('Optional phone battery provider and safe empty fallback PASS')
+print('Optional notification provider and safe empty fallback PASS')
 
 assert '[DAY_OF_MONTH]' not in Path(__file__).resolve().parents[1].joinpath('face/src/main/res/raw/watchface.xml').read_text()
 assert '[DAY_OF_MONTH]' not in Path(__file__).resolve().parents[1].joinpath('tools/generate_lunar_face.py').read_text()

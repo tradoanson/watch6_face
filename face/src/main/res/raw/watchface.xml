@@ -151,12 +151,12 @@
 <PartText x="300" y="255" width="105" height="18">
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Text align="CENTER">
-<Font family="SYNC_TO_DEVICE" size="16" color="#FFFFFF">PIN S24</Font>
+<Font family="SYNC_TO_DEVICE" size="16" color="#FFFFFF">THÔNG BÁO</Font>
 </Text>
 </PartText>
 <ComplicationSlot slotId="4" x="300" y="273" width="105" height="37" supportedTypes="SHORT_TEXT EMPTY">
 <BoundingBox x="0" y="0" width="105" height="37"/>
-<DefaultProviderPolicy primaryProvider="vn.trason.provider/vn.trason.provider.BatteryService" primaryProviderType="SHORT_TEXT" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
+<DefaultProviderPolicy primaryProvider="vn.trason.provider/vn.trason.provider.NotificationSource" primaryProviderType="SHORT_TEXT" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Complication type="SHORT_TEXT">
 <PartText x="0" y="0" width="105" height="37">

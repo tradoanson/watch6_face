@@ -1,21 +1,21 @@
 package vn.trason.phone;
 import android.app.Activity;
-import androidx.work.*;
-import java.util.concurrent.TimeUnit;
 import android.os.Bundle;
-import android.os.BatteryManager;
-import android.widget.TextView;
-import android.widget.Button;
-import android.widget.LinearLayout;
-import com.google.android.gms.wearable.*;
+import android.content.Intent;
+import android.provider.Settings;
+import android.widget.*;
+import androidx.work.WorkManager;
 public class MainActivity extends Activity {
- private TextView status;
- @Override public void onCreate(Bundle b){super.onCreate(b);LinearLayout l=new LinearLayout(this);l.setOrientation(1);status=new TextView(this);Button send=new Button(this);send.setText("Đồng bộ pin");send.setOnClickListener(v->publish());l.addView(status);l.addView(send);setContentView(l);WorkManager.getInstance(this).enqueueUniquePeriodicWork("trason-battery",ExistingPeriodicWorkPolicy.KEEP,new PeriodicWorkRequest.Builder(BatteryWorker.class,15,TimeUnit.MINUTES).build());publish();}
- private void publish(){
- int level=getSystemService(BatteryManager.class).getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY);
- if(level<0||level>100){status.setText("Không đọc được pin");return;}
- PutDataMapRequest req=PutDataMapRequest.create("/trason/battery");
- req.getDataMap().putInt("level",level);req.getDataMap().putLong("timestamp",System.currentTimeMillis());
- Wearable.getDataClient(this).putDataItem(req.asPutDataRequest().setUrgent()).addOnSuccessListener(x->status.setText("Đã lưu dữ liệu pin "+level+"% để đồng bộ")).addOnFailureListener(e->status.setText("Lỗi đồng bộ: "+e.getMessage()));
+ @Override public void onCreate(Bundle b){super.onCreate(b);
+ WorkManager.getInstance(this).cancelUniqueWork("trason-battery");
+ LinearLayout l=new LinearLayout(this);l.setOrientation(1);l.setPadding(24,24,24,24);
+ TextView t=new TextView(this);t.setText("Thông báo TRA SON — chỉ đồng bộ ứng dụng được chọn. Nội dung có thể xuất hiện trên đồng hồ.");
+ l.addView(t);
+ String[] names={"Zalo","Messenger","Google Messages","Samsung Messages"};
+ String[] packages={"com.zing.zalo","com.facebook.orca","com.google.android.apps.messaging","com.samsung.android.messaging"};
+ var prefs=getSharedPreferences("notifications",MODE_PRIVATE);
+ for(int i=0;i<names.length;i++){String pkg=packages[i];CheckBox c=new CheckBox(this);c.setText(names[i]);c.setChecked(prefs.getBoolean(pkg,false));c.setOnCheckedChangeListener((v,on)->{prefs.edit().putBoolean(pkg,on).apply();NotificationRelay.clear(this);});l.addView(c);}
+ Button grant=new Button(this);grant.setText("Cấp quyền truy cập thông báo");grant.setOnClickListener(v->startActivity(new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)));l.addView(grant);
+ Button clear=new Button(this);clear.setText("Xóa nội dung trên đồng hồ");clear.setOnClickListener(v->NotificationRelay.clear(this));l.addView(clear);setContentView(l);
  }
 }

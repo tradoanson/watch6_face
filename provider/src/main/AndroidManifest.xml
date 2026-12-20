@@ -21,5 +21,5 @@
 <meta-data android:name="android.support.wearable.complications.SUPPORTED_TYPES" android:value="SHORT_TEXT"/>
 <meta-data android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS" android:value="0"/>
 </service>
-</application>
+<service android:name=".NotificationSource" android:exported="true" android:label="Thông báo TRA SON" android:icon="@android:drawable/ic_dialog_email" android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER"><intent-filter><action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST"/></intent-filter><meta-data android:name="android.support.wearable.complications.SUPPORTED_TYPES" android:value="SHORT_TEXT"/><meta-data android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS" android:value="300"/></service><service android:name=".NotificationUpdateListener" android:exported="true"><intent-filter><action android:name="com.google.android.gms.wearable.DATA_CHANGED"/><data android:scheme="wear" android:host="*" android:path="/trason/notification"/></intent-filter></service><activity android:name=".NotificationDetail" android:exported="false"/></application>
 </manifest>
