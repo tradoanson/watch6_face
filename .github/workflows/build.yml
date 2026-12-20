@@ -20,12 +20,29 @@ jobs:
       - run: pip install Pillow==11.3.0
       - run: python tools/generate_assets.py
       - run: python tools/check_prototype.py
+      - name: Validate WFF 2 using Google validator
+        run: |
+          curl --fail --location --retry 3 https://github.com/google/watchface/releases/download/release/wff-validator.jar -o "$RUNNER_TEMP/wff-validator.jar"
+          echo "f5b3d8f762eda9b16afad9154893af0db97671938a7245c72aa18db754edbf00  $RUNNER_TEMP/wff-validator.jar" | sha256sum -c -
+          java -jar "$RUNNER_TEMP/wff-validator.jar" 2 face/src/main/res/raw/watchface.xml 2>&1 | tee wff-validation.log
+          if grep -Ei 'FAILED|SEVERE|NOT valid' wff-validation.log; then exit 1; fi
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
       - run: gradle --no-daemon :face:assembleDebug
+      - name: Verify APK package and signature
+        run: |
+          apk=face/build/outputs/apk/debug/face-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$apk"
+          python tools/check_apk.py "$apk"
       - uses: actions/upload-artifact@v4
         with:
           name: prototype-apk
           path: face/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wff-validation-log
+          path: wff-validation.log
+          if-no-files-found: ignore

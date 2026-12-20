@@ -3,7 +3,7 @@
 Dự án mặt đồng hồ tiếng Việt cho Galaxy Watch6 / One UI Watch 8.0, Wear OS 6.
 
 ## Phạm vi đã duyệt
-- Kim kết hợp điện tử, trắng trên nền đen AMOLED, 396 × 396.
+- Kim kết hợp điện tử, trắng trên nền đen AMOLED, 450 × 450.
 - Dương lịch tiếng Việt, âm lịch Việt Nam UTC+7.
 - Pin điện thoại S24 và đồng hồ, thời tiết, nhịp tim, bước chân, lịch làm việc, phím tắt Google Maps.
 - AOD tối giản; không hiển thị dữ liệu giả khi thiếu nguồn.
@@ -22,9 +22,9 @@ Gói WFF độc lập, không mã thực thi; ứng dụng cung cấp complicati
 - v1.0: phát hành sau nghiệm thu.
 
 ## Cổng nghiệm thu
-Build APK thành công, WFF validator, kiểm thử dữ liệu thiếu, bố cục 396 × 396, AOD, cài đặt ADB và kiểm thử Watch6 thật. Không tuyên bố PASS nếu chưa có bằng chứng.
+Build APK thành công, WFF validator, kiểm thử dữ liệu thiếu, bố cục 450 × 450, AOD, cài đặt ADB và kiểm thử Watch6 thật. Không tuyên bố PASS nếu chưa có bằng chứng.
 
 ## Trạng thái
-Khởi tạo tài liệu dự án; chưa nhập mã nguồn nguyên mẫu, chưa build APK.
+Nguyên mẫu đã nhập; CI #3 build APK PASS. Cổng WFF chính thức và kiểm tra APK mới đang chờ CI. Chưa kiểm thử thiết bị. Hệ tọa độ WFF 450 × 450 được hệ thống co giãn theo màn hình.
 
 Tài liệu: https://developer.android.com/training/wearables/wff

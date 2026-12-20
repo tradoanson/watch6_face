@@ -1,2 +1,1 @@
-CI #1 50562218015: FAIL sdkmanager missing.
-CI #2 50563139483: FAIL setup-android requested obsolete tools package; licenses accepted. Explicit modern package list configured. CI #3 pending. WFF schema and device validation NOT RUN.
+CI #3 50563319674 at b1a3d14: build, structural checks and artifact upload PASS. Artifact 17339938145. Added mandatory Google WFF validator with SHA-256 verification and APK signature/content checks; new CI pending. Device validation NOT RUN.
