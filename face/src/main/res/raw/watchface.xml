@@ -5,6 +5,10 @@
 <ColorOption id="silver" displayName="color_silver" colors="#FFC0C0C0"/>
 <ColorOption id="blue" displayName="color_blue" colors="#FF80CFFF"/>
 </ColorConfiguration>
+<ListConfiguration id="hand_style" displayName="hand_style_label" defaultValue="0">
+<ListOption id="0" displayName="style_classic"/>
+<ListOption id="1" displayName="style_pointed"/>
+</ListConfiguration>
 </UserConfigurations>
 <Scene backgroundColor="#000000">
 <PartImage x="0" y="0" width="450" height="450">
@@ -97,11 +101,25 @@
 </PartText>
 </Complication>
 </ComplicationSlot>
-<AnalogClock x="150" y="180" width="150" height="150">
+<Group x="150" y="180" width="150" height="150">
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<ListConfiguration id="hand_style">
+<ListOption id="0">
+<AnalogClock x="0" y="0" width="150" height="150">
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <HourHand tintColor="[CONFIGURATION.hand_color]" resource="hour" x="69" y="22" width="12" height="65" pivotX="0.5" pivotY="0.8153846"/>
 <MinuteHand tintColor="[CONFIGURATION.hand_color]" resource="minute" x="72" y="4" width="6" height="94" pivotX="0.5" pivotY="0.7553191"/>
 </AnalogClock>
+</ListOption>
+<ListOption id="1">
+<AnalogClock x="0" y="0" width="150" height="150">
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<HourHand tintColor="[CONFIGURATION.hand_color]" resource="hour_pointed" x="69" y="22" width="12" height="65" pivotX="0.5" pivotY="0.8153846"/>
+<MinuteHand tintColor="[CONFIGURATION.hand_color]" resource="minute_pointed" x="72" y="4" width="6" height="94" pivotX="0.5" pivotY="0.7553191"/>
+</AnalogClock>
+</ListOption>
+</ListConfiguration>
+</Group>
 <PartText x="45" y="255" width="105" height="18">
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Text align="CENTER">

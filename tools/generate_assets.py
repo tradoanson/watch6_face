@@ -19,6 +19,10 @@ for name,w,h in [('hour',12,65),('minute',6,94)]:
     im=Image.new('RGBA',(w,h))
     ImageDraw.Draw(im).rounded_rectangle((0,0,w-1,h-1),radius=w//2,fill='white')
     im.save(out/(name+'.png'))
+for name,w,h in [('hour',12,65),('minute',6,94)]:
+    im=Image.new('RGBA',(w,h))
+    ImageDraw.Draw(im).polygon([(w//2,0),(w-1,h//3),(w-1,h-1),(0,h-1),(0,h//3)],fill='white')
+    im.save(out/(name+'_pointed.png'))
 # Static sample preview; never used as live complication data.
 from PIL import ImageFont
 import xml.etree.ElementTree as ET

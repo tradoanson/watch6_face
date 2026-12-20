@@ -10,7 +10,7 @@ for p in (main/'res').rglob('*.xml'):
 face = ET.parse(main/'res/raw/watchface.xml').getroot()
 assert face.tag == 'WatchFace'
 assert face.find('Scene/DigitalClock') is not None
-assert face.find('Scene/AnalogClock') is not None
+assert face.find('Scene//AnalogClock') is not None
 slots = [s.get('slotId') for s in face.iter('ComplicationSlot')]
 assert len(slots) == len(set(slots)) == 8
 for name in ('dial','hour','minute','preview'):
