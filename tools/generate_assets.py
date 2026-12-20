@@ -9,6 +9,11 @@ for i in range(60):
     a=i*pi/30
     r=201 if i%5==0 else 211
     d.line((225+216*sin(a),225-216*cos(a),225+r*sin(a),225-r*cos(a)),fill='white',width=3 if i%5==0 else 1)
+# Inner analog dial shares the exact hand pivot (225, 255).
+for i in range(12):
+    a=i*pi/6
+    d.line((225+72*sin(a),255-72*cos(a),225+65*sin(a),255-65*cos(a)),fill='white',width=2)
+d.ellipse((222,252,228,258),fill='white')
 dial.save(out/'dial.png')
 for name,w,h in [('hour',12,65),('minute',6,94)]:
     im=Image.new('RGBA',(w,h))

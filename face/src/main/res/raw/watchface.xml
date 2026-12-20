@@ -149,13 +149,13 @@
 </PartText>
 </Complication>
 </ComplicationSlot>
-<PartText x="145" y="305" width="160" height="18">
+<PartText x="145" y="332" width="160" height="18">
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Text align="CENTER">
 <Font family="SYNC_TO_DEVICE" size="14" color="#FFFFFF">ÂM LỊCH</Font>
 </Text>
 </PartText>
-<ComplicationSlot slotId="5" x="145" y="323" width="160" height="35" supportedTypes="SHORT_TEXT EMPTY">
+<ComplicationSlot slotId="5" x="145" y="350" width="160" height="35" supportedTypes="SHORT_TEXT EMPTY">
 <BoundingBox x="0" y="0" width="160" height="35"/>
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Complication type="SHORT_TEXT">
@@ -176,13 +176,13 @@
 </PartText>
 </Complication>
 </ComplicationSlot>
-<PartText x="55" y="320" width="85" height="18">
+<PartText x="70" y="310" width="85" height="18">
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Text align="CENTER">
 <Font family="SYNC_TO_DEVICE" size="14" color="#FFFFFF">THỜI TIẾT</Font>
 </Text>
 </PartText>
-<ComplicationSlot slotId="6" x="55" y="338" width="85" height="35" supportedTypes="SHORT_TEXT EMPTY">
+<ComplicationSlot slotId="6" x="70" y="328" width="85" height="35" supportedTypes="SHORT_TEXT EMPTY">
 <BoundingBox x="0" y="0" width="85" height="35"/>
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Complication type="SHORT_TEXT">
@@ -203,13 +203,13 @@
 </PartText>
 </Complication>
 </ComplicationSlot>
-<PartText x="310" y="320" width="85" height="18">
+<PartText x="295" y="310" width="85" height="18">
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Text align="CENTER">
 <Font family="SYNC_TO_DEVICE" size="14" color="#FFFFFF">LỊCH</Font>
 </Text>
 </PartText>
-<ComplicationSlot slotId="7" x="310" y="338" width="85" height="35" supportedTypes="SHORT_TEXT EMPTY">
+<ComplicationSlot slotId="7" x="295" y="328" width="85" height="35" supportedTypes="SHORT_TEXT EMPTY">
 <BoundingBox x="0" y="0" width="85" height="35"/>
 <DefaultProviderPolicy defaultSystemProvider="NEXT_EVENT" defaultSystemProviderType="SHORT_TEXT"/>
 <Variant mode="AMBIENT" target="alpha" value="0"/>
@@ -231,13 +231,13 @@
 </PartText>
 </Complication>
 </ComplicationSlot>
-<PartText x="155" y="365" width="140" height="18">
+<PartText x="155" y="386" width="140" height="18">
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Text align="CENTER">
 <Font family="SYNC_TO_DEVICE" size="14" color="#FFFFFF">BẢN ĐỒ</Font>
 </Text>
 </PartText>
-<ComplicationSlot slotId="8" x="155" y="383" width="140" height="30" supportedTypes="SHORT_TEXT EMPTY">
+<ComplicationSlot slotId="8" x="155" y="404" width="140" height="20" supportedTypes="SHORT_TEXT EMPTY">
 <BoundingBox x="0" y="0" width="140" height="30"/>
 <DefaultProviderPolicy defaultSystemProvider="APP_SHORTCUT" defaultSystemProviderType="SHORT_TEXT"/>
 <Variant mode="AMBIENT" target="alpha" value="0"/>

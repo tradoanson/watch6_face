@@ -25,6 +25,6 @@ Gói WFF độc lập, không mã thực thi; ứng dụng cung cấp complicati
 Build APK thành công, WFF validator, kiểm thử dữ liệu thiếu, bố cục 450 × 450, AOD, cài đặt ADB và kiểm thử Watch6 thật. Không tuyên bố PASS nếu chưa có bằng chứng.
 
 ## Trạng thái
-Nguyên mẫu đã nhập; CI #3 build APK PASS. Cổng WFF chính thức và kiểm tra APK mới đang chờ CI. Chưa kiểm thử thiết bị. Hệ tọa độ WFF 450 × 450 được hệ thống co giãn theo màn hình.
+v0.1.0 CI #7 PASS (WFF2, APK signature v3, resource-only). v0.2.0 candidate: bố cục và kiểm thử hình học; chờ CI. Chưa kiểm thử thiết bị. Hệ tọa độ WFF 450 × 450 được hệ thống co giãn theo màn hình.
 
 Tài liệu: https://developer.android.com/training/wearables/wff

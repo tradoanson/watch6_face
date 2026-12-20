@@ -1,1 +1,2 @@
-CI #6 50563934760: WFF validator PASS, Gradle PASS, classes.dex removed, zipalign PASS. Signing FAIL: /home/runner/.android/debug.keystore missing. CI now explicitly generates temporary PKCS12 debug key. Each run has a different signing certificate; uninstall previous debug APK before installing a new build. Stable release signing remains pending. CI #7 pending; device NOT RUN.
+v0.1.0 baseline df9428f: CI #7 50564438849 PASS, WFF2, APK signature v3, resource-only integrity; artifact 17340254223. Device NOT RUN.
+v0.2.0 candidate: inner dial, bottom slot spacing, geometry and empty-state checks. Both original hand pivots verified mathematically at (75,75); no change needed. CI pending.
