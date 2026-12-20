@@ -1,0 +1,2 @@
+# Âm lịch Việt Nam — v0.3.0 candidate
+Thuật toán thiên văn xấp xỉ sóc và trung khí, UTC+7 cố định, phạm vi 1900–2099. Kiểm thử ngày Tết, tháng nhuận, ranh giới múi giờ và miền giá trị từng ngày. Chưa đối chiếu toàn bộ lịch chính thức; chưa tích hợp complication provider Wear OS. Không nhúng mã Java vào APK WFF. Bước tiếp theo: module provider riêng, đăng ký SHORT_TEXT, cập nhật khi qua ngày và kiểm thử thiết bị.

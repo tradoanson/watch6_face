@@ -1,2 +1,2 @@
-v0.1.0 baseline df9428f: CI #7 50564438849 PASS, WFF2, APK signature v3, resource-only integrity; artifact 17340254223. Device NOT RUN.
-v0.2.0 candidate: inner dial, bottom slot spacing, geometry and empty-state checks. Both original hand pivots verified mathematically at (75,75); no change needed. CI pending.
+v0.2.0 CI #8 50565012887 PASS: layout, WFF2, APK signature and resource-only integrity. Device NOT RUN.
+v0.3.0 candidate: standalone lunar calculation and tests added; CI pending; Wear OS provider not yet implemented.

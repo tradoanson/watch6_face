@@ -21,6 +21,11 @@ jobs:
       - run: python tools/generate_assets.py
       - run: python tools/check_prototype.py
       - run: python tools/check_layout.py
+      - name: Test Vietnamese lunar calendar
+        run: |
+          mkdir -p "$RUNNER_TEMP/lunar-classes"
+          javac -d "$RUNNER_TEMP/lunar-classes" lunar/src/main/java/vn/trason/lunar/VietnameseLunar.java lunar/src/test/java/vn/trason/lunar/LunarTest.java
+          java -cp "$RUNNER_TEMP/lunar-classes" vn.trason.lunar.LunarTest
       - name: Validate WFF 2 using Google validator
         run: |
           curl --fail --location --retry 3 https://github.com/google/watchface/releases/download/release/wff-validator.jar -o "$RUNNER_TEMP/wff-validator.jar"
