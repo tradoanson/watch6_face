@@ -1,16 +1,10 @@
-# TRA SON Watch Faces — Hybrid White
-
-## Approved direction / Định hướng đã duyệt
-Galaxy Wearable is the primary picker and editor. Keep WFF 2 and separate watch data provider and minimal S24 battery companion. No replacement manager, no new Windows installer, no root or Samsung app modification. Existing Windows scripts are fallback only.
-## Scope
-450 × 450 hybrid white AMOLED; Vietnamese lunar calendar UTC+7, phone/watch battery, weather, heart rate, steps, calendar, Maps shortcut, minimal AOD.
-## Roadmap
-- v0.9.1: standard WFF picker metadata and Galaxy Wearable compatibility gate.
-- v0.9.2: preview and localized labels.
-- v0.9.3: native WFF customization.
-- v0.9.4: layout, data and power review.
-- v0.9.5: S24 sideload procedure using existing tools.
-- v0.9.6: physical Galaxy Wearable and Watch6 acceptance.
-- v1.0.0: signed production release after evidence.
-## Status
-CI #24 passed at 9af7834. Next candidate adds standard metadata. APK version remains 0.9.0 until candidate validation. No actual Galaxy Wearable recognition or editing evidence yet. See docs/WEARABLE_ACCEPTANCE.md.
+# TRA SON — Mặt đồng hồ Hybrid White
+Sản phẩm chính là một mặt đồng hồ WFF 2 độc lập, không mã thực thi, không ứng dụng quản lý riêng. Galaxy Wearable là trình chọn/chỉnh sửa mục tiêu; chưa nghiệm thu trên thiết bị thật.
+## Tải và cài
+Chọn artifact **TRA-SON-Watch-Face** (chỉ một APK và tài liệu) hoặc **TRA-SON-Face-APK** (APK riêng). Xem docs/FACE_ONLY.md.
+## Phạm vi
+Kim + số, trắng trên nền đen, AOD, 8 ô thông tin. Nguồn hệ thống tùy thiết bị: nhịp tim, bước chân, pin đồng hồ, thời tiết, lịch. Âm lịch Việt Nam, pin S24 và phím tắt Maps tùy nguồn complication; nếu thiếu, chọn gói dữ liệu tùy chọn. Không giả lập số liệu.
+## Thành phần tùy chọn
+Provider và phone giữ lại để bảo toàn chức năng đã yêu cầu; không bắt buộc để cài mặt đồng hồ. Gói TRA-SON-Optional-Full-Data dành cho người cần đủ nguồn dữ liệu. Không phát triển manager, launcher hay trình cài đặt mới.
+## Nghiệm thu
+CI #32 đã đạt trước khi tách gói. Kiểm tra gói một APK, sau đó nghiệm thu Watch6/Galaxy Wearable thực tế, nguồn dữ liệu, pin và ký phát hành. Không tuyên bố đã tương thích Wearable khi chưa có bằng chứng.

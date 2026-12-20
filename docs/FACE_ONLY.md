@@ -1,0 +1,5 @@
+# Cài mặt đồng hồ TRA SON
+Chỉ cài TRA-SON-Face.apk lên Watch6 bằng phương thức sideload hỗ trợ Wear OS. APK là mặt đồng hồ WFF, không phải ứng dụng quản lý.
+Sau khi cài, chọn TRÀ SƠN trên đồng hồ, kiểm tra Galaxy Wearable > Watch faces và Customize. Không cần cài APK nào lên S24 để sử dụng mặt đồng hồ cơ bản.
+Các ô nguồn hệ thống phụ thuộc thiết bị. Âm lịch Việt Nam, pin S24 và Maps có thể trống nếu không có nguồn tương thích. Nếu cần đủ các nguồn này, dùng gói TRA-SON-Optional-Full-Data từ cùng commit; xem S24_INSTALL.md trong gói đó. Không coi dữ liệu thiếu là lỗi cài mặt đồng hồ.
+Chưa kiểm thử thiết bị thật. Debug APK có thể xung đột chữ ký khi nâng cấp; không tự gỡ ứng dụng. Không sửa Galaxy Wearable.
