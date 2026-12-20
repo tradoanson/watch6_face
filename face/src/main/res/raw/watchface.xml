@@ -24,17 +24,17 @@
 <PartText x="85" y="61" width="280" height="26">
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Text align="CENTER">
-<Font family="SYNC_TO_DEVICE" size="20" color="#FFFFFF">
+<Font family="SYNC_TO_DEVICE" size="22" color="#FFFFFF">
 <Template>%s<Parameter expression="[DAY_OF_WEEK_F]"/>
 </Template>
 </Font>
 </Text>
 </PartText>
-<PartText x="125" y="85" width="200" height="24">
+<PartText x="100" y="85" width="250" height="24">
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Text align="CENTER">
 <Font family="SYNC_TO_DEVICE" size="19" color="#FFFFFF">
-<Template>%s<Parameter expression="[DAY_OF_MONTH] + &quot;/&quot; + [MONTH]"/>
+<Template>%02d/%02d/%04d<Parameter expression="[DAY_OF_MONTH]"/><Parameter expression="[MONTH]"/><Parameter expression="[YEAR]"/>
 </Template>
 </Font>
 </Text>
@@ -48,7 +48,7 @@
 <PartText x="45" y="190" width="105" height="18">
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Text align="CENTER">
-<Font family="SYNC_TO_DEVICE" size="14" color="#FFFFFF">NHỊP TIM</Font>
+<Font family="SYNC_TO_DEVICE" size="16" color="#FFFFFF">NHỊP TIM</Font>
 </Text>
 </PartText>
 <ComplicationSlot slotId="1" x="45" y="208" width="105" height="39" supportedTypes="SHORT_TEXT EMPTY">
@@ -58,7 +58,7 @@
 <Complication type="SHORT_TEXT">
 <PartText x="0" y="0" width="105" height="39">
 <Text align="CENTER">
-<Font family="SYNC_TO_DEVICE" size="20" color="#FFFFFF">
+<Font family="SYNC_TO_DEVICE" size="22" color="#FFFFFF">
 <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/>
 </Template>
 </Font>
@@ -76,7 +76,7 @@
 <PartText x="300" y="190" width="105" height="18">
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Text align="CENTER">
-<Font family="SYNC_TO_DEVICE" size="14" color="#FFFFFF">BƯỚC</Font>
+<Font family="SYNC_TO_DEVICE" size="16" color="#FFFFFF">BƯỚC</Font>
 </Text>
 </PartText>
 <ComplicationSlot slotId="2" x="300" y="208" width="105" height="39" supportedTypes="SHORT_TEXT EMPTY">
@@ -86,7 +86,7 @@
 <Complication type="SHORT_TEXT">
 <PartText x="0" y="0" width="105" height="39">
 <Text align="CENTER">
-<Font family="SYNC_TO_DEVICE" size="20" color="#FFFFFF">
+<Font family="SYNC_TO_DEVICE" size="22" color="#FFFFFF">
 <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/>
 </Template>
 </Font>
@@ -123,7 +123,7 @@
 <PartText x="45" y="255" width="105" height="18">
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Text align="CENTER">
-<Font family="SYNC_TO_DEVICE" size="14" color="#FFFFFF">PIN ĐH</Font>
+<Font family="SYNC_TO_DEVICE" size="16" color="#FFFFFF">PIN ĐH</Font>
 </Text>
 </PartText>
 <ComplicationSlot slotId="3" x="45" y="273" width="105" height="37" supportedTypes="SHORT_TEXT EMPTY">
@@ -133,7 +133,7 @@
 <Complication type="SHORT_TEXT">
 <PartText x="0" y="0" width="105" height="37">
 <Text align="CENTER">
-<Font family="SYNC_TO_DEVICE" size="20" color="#FFFFFF">
+<Font family="SYNC_TO_DEVICE" size="22" color="#FFFFFF">
 <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/>
 </Template>
 </Font>
@@ -151,7 +151,7 @@
 <PartText x="300" y="255" width="105" height="18">
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Text align="CENTER">
-<Font family="SYNC_TO_DEVICE" size="14" color="#FFFFFF">PIN S24</Font>
+<Font family="SYNC_TO_DEVICE" size="16" color="#FFFFFF">PIN S24</Font>
 </Text>
 </PartText>
 <ComplicationSlot slotId="4" x="300" y="273" width="105" height="37" supportedTypes="SHORT_TEXT EMPTY">
@@ -160,7 +160,7 @@
 <Complication type="SHORT_TEXT">
 <PartText x="0" y="0" width="105" height="37">
 <Text align="CENTER">
-<Font family="SYNC_TO_DEVICE" size="20" color="#FFFFFF">
+<Font family="SYNC_TO_DEVICE" size="22" color="#FFFFFF">
 <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/>
 </Template>
 </Font>
@@ -178,7 +178,7 @@
 <PartText x="155" y="332" width="140" height="18">
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Text align="CENTER">
-<Font family="SYNC_TO_DEVICE" size="14" color="#FFFFFF">ÂM LỊCH</Font>
+<Font family="SYNC_TO_DEVICE" size="16" color="#FFFFFF">ÂM LỊCH</Font>
 </Text>
 </PartText>
 <ComplicationSlot slotId="5" x="155" y="350" width="140" height="35" supportedTypes="SHORT_TEXT EMPTY">
@@ -187,7 +187,7 @@
 <Complication type="SHORT_TEXT">
 <PartText x="0" y="0" width="140" height="35">
 <Text align="CENTER">
-<Font family="SYNC_TO_DEVICE" size="20" color="#FFFFFF">
+<Font family="SYNC_TO_DEVICE" size="22" color="#FFFFFF">
 <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/>
 </Template>
 </Font>
@@ -205,7 +205,7 @@
 <PartText x="70" y="310" width="85" height="18">
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Text align="CENTER">
-<Font family="SYNC_TO_DEVICE" size="14" color="#FFFFFF">THỜI TIẾT</Font>
+<Font family="SYNC_TO_DEVICE" size="16" color="#FFFFFF">THỜI TIẾT</Font>
 </Text>
 </PartText>
 <ComplicationSlot slotId="6" x="70" y="328" width="85" height="35" supportedTypes="SHORT_TEXT EMPTY">
@@ -215,7 +215,7 @@
 <Complication type="SHORT_TEXT">
 <PartText x="0" y="0" width="85" height="35">
 <Text align="CENTER">
-<Font family="SYNC_TO_DEVICE" size="20" color="#FFFFFF">
+<Font family="SYNC_TO_DEVICE" size="22" color="#FFFFFF">
 <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/>
 </Template>
 </Font>
@@ -233,7 +233,7 @@
 <PartText x="295" y="310" width="85" height="18">
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Text align="CENTER">
-<Font family="SYNC_TO_DEVICE" size="14" color="#FFFFFF">LỊCH</Font>
+<Font family="SYNC_TO_DEVICE" size="16" color="#FFFFFF">LỊCH</Font>
 </Text>
 </PartText>
 <ComplicationSlot slotId="7" x="295" y="328" width="85" height="35" supportedTypes="SHORT_TEXT EMPTY">
@@ -243,7 +243,7 @@
 <Complication type="SHORT_TEXT">
 <PartText x="0" y="0" width="85" height="35">
 <Text align="CENTER">
-<Font family="SYNC_TO_DEVICE" size="20" color="#FFFFFF">
+<Font family="SYNC_TO_DEVICE" size="22" color="#FFFFFF">
 <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/>
 </Template>
 </Font>
@@ -261,17 +261,17 @@
 <PartText x="155" y="386" width="140" height="18">
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Text align="CENTER">
-<Font family="SYNC_TO_DEVICE" size="14" color="#FFFFFF">BẢN ĐỒ</Font>
+<Font family="SYNC_TO_DEVICE" size="16" color="#FFFFFF">BẢN ĐỒ</Font>
 </Text>
 </PartText>
-<ComplicationSlot slotId="8" x="155" y="404" width="140" height="20" supportedTypes="SHORT_TEXT EMPTY">
-<BoundingBox x="0" y="0" width="140" height="20"/>
+<ComplicationSlot slotId="8" x="155" y="404" width="140" height="24" supportedTypes="SHORT_TEXT EMPTY">
+<BoundingBox x="0" y="0" width="140" height="24"/>
 <DefaultProviderPolicy defaultSystemProvider="APP_SHORTCUT" defaultSystemProviderType="SHORT_TEXT"/>
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Complication type="SHORT_TEXT">
-<PartText x="0" y="0" width="140" height="20">
+<PartText x="0" y="0" width="140" height="24">
 <Text align="CENTER">
-<Font family="SYNC_TO_DEVICE" size="14" color="#FFFFFF">
+<Font family="SYNC_TO_DEVICE" size="16" color="#FFFFFF">
 <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/>
 </Template>
 </Font>
@@ -279,9 +279,9 @@
 </PartText>
 </Complication>
 <Complication type="EMPTY">
-<PartText x="0" y="0" width="140" height="20">
+<PartText x="0" y="0" width="140" height="24">
 <Text align="CENTER">
-<Font family="SYNC_TO_DEVICE" size="14" color="#FFFFFF">—</Font>
+<Font family="SYNC_TO_DEVICE" size="16" color="#FFFFFF">—</Font>
 </Text>
 </PartText>
 </Complication>

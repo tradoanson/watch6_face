@@ -16,3 +16,12 @@ for slot in scene.findall('ComplicationSlot'):
     assert hypot(x+w/2-225,y+h/2-225)<210
     assert slot.find("Complication[@type='EMPTY']") is not None
 print('Hand pivot, slot bounds and empty states PASS')
+
+# All visible slot corners must remain inside the circular screen.
+for slot in scene.findall('ComplicationSlot'):
+    x,y,w,h=[float(slot.get(k)) for k in ('x','y','width','height')]
+    assert all(hypot(a-225,b-225)<=220 for a in (x,x+w) for b in (y,y+h)), slot.get('slotId')
+date=scene.find("PartText[@y='85']/Text/Font/Template")
+assert date.text.strip()=='%02d/%02d/%04d'
+assert [p.get('expression') for p in date.findall('Parameter')]==['[DAY_OF_MONTH]','[MONTH]','[YEAR]']
+print('Circular slot bounds and separate date parameters PASS')

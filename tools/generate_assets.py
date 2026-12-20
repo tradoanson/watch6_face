@@ -35,7 +35,7 @@ def centered(node, value, size):
     d.text((x+w/2,y+h/2),value,font=ImageFont.truetype("DejaVuSans.ttf",size),fill='white',anchor='mm')
 for node in scene.findall('PartText'):
     font=node.find('Text/Font')
-    value=font.text if font.find('Template') is None else ('Chủ nhật' if node.get('y')=='61' else '20/12')
+    value=font.text if font.find('Template') is None else ('Chủ nhật' if node.get('y')=='61' else '20/12/2026')
     centered(node,value.strip(),int(font.get('size')))
 centered(scene.find('DigitalClock'),'10:08',64)
 for angle,length,width in [(304,53,12),(48,71,6)]:
@@ -44,5 +44,5 @@ for angle,length,width in [(304,53,12),(48,71,6)]:
 d.ellipse((221,251,229,259),fill='white')
 samples=['76','4520','72%','85%','12/11','28°','09:00','Maps']
 for node,value in zip(scene.findall('ComplicationSlot'),samples):
-    centered(node,value,14 if node.get('slotId')=='8' else 20)
+    centered(node,value,int(node.find("Complication[@type='SHORT_TEXT']/PartText/Text/Font").get('size')))
 preview.save(out/'preview.png')
