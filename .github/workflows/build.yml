@@ -35,7 +35,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - run: gradle --no-daemon :face:assembleDebug
+      - run: gradle --no-daemon :face:assembleDebug :provider:assembleDebug
       - name: Package resource-only APK and sign
         run: |
           apk=face/build/outputs/apk/debug/face-debug.apk
@@ -53,6 +53,11 @@ jobs:
         with:
           name: prototype-apk
           path: face/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lunar-provider-apk
+          path: provider/build/outputs/apk/debug/*.apk
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
