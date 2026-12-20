@@ -25,3 +25,12 @@ date=scene.find("PartText[@y='85']/Text/Font/Template")
 assert date.text.strip()=='%02d/%02d/%04d'
 assert [p.get('expression') for p in date.findall('Parameter')]==['[DAY_OF_MONTH]','[MONTH]','[YEAR]']
 print('Circular slot bounds and separate date parameters PASS')
+
+for slot_id in ('6','8'):
+    slot=scene.find(f"ComplicationSlot[@slotId='{slot_id}']")
+    assert set(slot.get('supportedTypes').split())=={'SHORT_TEXT','MONOCHROMATIC_IMAGE','EMPTY'}
+    part=slot.find("Complication[@type='MONOCHROMATIC_IMAGE']/PartImage")
+    assert part.find('Image').get('resource')=='[COMPLICATION.MONOCHROMATIC_IMAGE]'
+    assert int(part.get('x'))+int(part.get('width'))<=int(slot.get('width'))
+    assert int(part.get('y'))+int(part.get('height'))<=int(slot.get('height'))
+print('Weather and shortcut icon compatibility PASS')

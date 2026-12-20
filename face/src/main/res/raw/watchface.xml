@@ -208,7 +208,7 @@
 <Font family="SYNC_TO_DEVICE" size="16" color="#FFFFFF">THỜI TIẾT</Font>
 </Text>
 </PartText>
-<ComplicationSlot slotId="6" x="70" y="328" width="85" height="35" supportedTypes="SHORT_TEXT EMPTY">
+<ComplicationSlot slotId="6" x="70" y="328" width="85" height="35" supportedTypes="SHORT_TEXT MONOCHROMATIC_IMAGE EMPTY">
 <BoundingBox x="0" y="0" width="85" height="35"/>
 <DefaultProviderPolicy defaultSystemProvider="WEATHER" defaultSystemProviderType="SHORT_TEXT"/>
 <Variant mode="AMBIENT" target="alpha" value="0"/>
@@ -228,6 +228,11 @@
 <Font family="SYNC_TO_DEVICE" size="18" color="#FFFFFF">—</Font>
 </Text>
 </PartText>
+</Complication>
+<Complication type="MONOCHROMATIC_IMAGE">
+<PartImage x="26" y="1" width="33" height="33">
+<Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+</PartImage>
 </Complication>
 </ComplicationSlot>
 <PartText x="295" y="310" width="85" height="18">
@@ -264,9 +269,9 @@
 <Font family="SYNC_TO_DEVICE" size="16" color="#FFFFFF">BẢN ĐỒ</Font>
 </Text>
 </PartText>
-<ComplicationSlot slotId="8" x="155" y="404" width="140" height="24" supportedTypes="SHORT_TEXT EMPTY">
+<ComplicationSlot slotId="8" x="155" y="404" width="140" height="24" supportedTypes="SHORT_TEXT MONOCHROMATIC_IMAGE EMPTY">
 <BoundingBox x="0" y="0" width="140" height="24"/>
-<DefaultProviderPolicy defaultSystemProvider="APP_SHORTCUT" defaultSystemProviderType="SHORT_TEXT"/>
+<DefaultProviderPolicy defaultSystemProvider="APP_SHORTCUT" defaultSystemProviderType="MONOCHROMATIC_IMAGE"/>
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Complication type="SHORT_TEXT">
 <PartText x="0" y="0" width="140" height="24">
@@ -284,6 +289,11 @@
 <Font family="SYNC_TO_DEVICE" size="16" color="#FFFFFF">—</Font>
 </Text>
 </PartText>
+</Complication>
+<Complication type="MONOCHROMATIC_IMAGE">
+<PartImage x="58" y="0" width="24" height="24">
+<Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+</PartImage>
 </Complication>
 </ComplicationSlot>
 <DigitalClock x="85" y="190" width="280" height="70" alpha="0">
