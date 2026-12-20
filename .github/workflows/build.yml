@@ -63,6 +63,12 @@ jobs:
           apk=face/build/outputs/apk/debug/face-debug.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$apk"
           python tools/check_apk.py "$apk"
+      - name: Evaluate WFF memory footprint
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 https://github.com/google/watchface/releases/download/release/memory-footprint.jar -o "$RUNNER_TEMP/memory-footprint.jar"
+          echo "a67b3a510ff8c0f715a79c0d2c8df465efb8e4cb053f1868870bea393eac301e  $RUNNER_TEMP/memory-footprint.jar" | sha256sum -c -
+          java -jar "$RUNNER_TEMP/memory-footprint.jar" --watch-face face/build/outputs/apk/debug/face-debug.apk --schema-version 2 --ambient-limit-mb 10 --active-limit-mb 100 --estimate-optimization 2>&1 | tee wff-memory.log
       - name: Test stable signing with isolated disposable key
         run: |
           set -euo pipefail
@@ -120,7 +126,7 @@ jobs:
           cp docs/DEVICE_ACCEPTANCE.md handover/README.md
           cp docs/SIGNING.md docs/HANDOVER.md handover/
           cp tools/install-device.ps1 tools/collect-device.ps1 handover/
-          cp wff-validation.log handover/
+          cp wff-validation.log wff-memory.log handover/
           if [[ -f "$RUNNER_TEMP/stable-signing" ]]; then echo stable > handover/SIGNING.txt; else echo debug > handover/SIGNING.txt; fi
           for apk in handover/*.apk; do
             "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$apk"
@@ -154,7 +160,9 @@ jobs:
         if: always()
         with:
           name: wff-validation-log
-          path: wff-validation.log
+          path: |
+            wff-validation.log
+            wff-memory.log
           if-no-files-found: ignore
 
   windows-helpers:
