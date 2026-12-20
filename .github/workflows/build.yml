@@ -60,6 +60,26 @@ jobs:
           apk=face/build/outputs/apk/debug/face-debug.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$apk"
           python tools/check_apk.py "$apk"
+      - name: Test stable signing with isolated disposable key
+        run: |
+          set -euo pipefail
+          export KS_PASS=ci-test-only KEY_PASS=ci-test-only KEY_ALIAS=ci-test
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          keytool -genkeypair -noprompt -keystore "$tmp/test.p12" -storetype PKCS12 -storepass "$KS_PASS" -keypass "$KEY_PASS" -alias "$KEY_ALIAS" -keyalg RSA -keysize 2048 -validity 2 -dname "CN=CI Disposable Test"
+          for module in face provider phone; do
+            cp "$module/build/outputs/apk/debug/$module-debug.apk" "$tmp/$module.apk"
+          done
+          bash tools/sign-apks.sh "$tmp/test.p12" "$tmp"
+          python tools/check_apk.py "$tmp/face.apk"
+          sha256sum "$tmp/"*.apk > "$tmp/before.txt"
+          export KEY_PASS=invalid KS_PASS=invalid
+          if bash tools/sign-apks.sh "$tmp/test.p12" "$tmp"; then
+            echo "Invalid signing password accepted"
+            exit 1
+          fi
+          sha256sum -c "$tmp/before.txt"
+          echo "Disposable signing and invalid-password rejection PASS"
       - name: Apply stable signing when explicitly configured
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
         env:
@@ -78,16 +98,14 @@ jobs:
           ks="$RUNNER_TEMP/tra-son-release.p12"
           trap 'rm -f "$ks"' EXIT
           printf '%s' "$KEYSTORE_B64" | base64 --decode > "$ks"
-          signer="$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          mkdir -p "$RUNNER_TEMP/stable-input"
           for module in face provider phone; do
-            apk="$module/build/outputs/apk/debug/$module-debug.apk"
-            "$signer" sign --ks "$ks" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KS_PASS --key-pass env:KEY_PASS --out "$RUNNER_TEMP/$module-stable.apk" "$apk"
-            "$signer" verify --print-certs "$RUNNER_TEMP/$module-stable.apk" > "$RUNNER_TEMP/$module-cert.txt"
-            mv "$RUNNER_TEMP/$module-stable.apk" "$apk"
-            grep 'certificate SHA-256 digest:' "$RUNNER_TEMP/$module-cert.txt" > "$RUNNER_TEMP/$module-digest.txt"
+            cp "$module/build/outputs/apk/debug/$module-debug.apk" "$RUNNER_TEMP/stable-input/$module.apk"
           done
-          diff "$RUNNER_TEMP/face-digest.txt" "$RUNNER_TEMP/provider-digest.txt"
-          diff "$RUNNER_TEMP/provider-digest.txt" "$RUNNER_TEMP/phone-digest.txt"
+          bash tools/sign-apks.sh "$ks" "$RUNNER_TEMP/stable-input"
+          for module in face provider phone; do
+            mv "$RUNNER_TEMP/stable-input/$module.apk" "$module/build/outputs/apk/debug/$module-debug.apk"
+          done
           touch "$RUNNER_TEMP/stable-signing"
       - name: Assemble device acceptance bundle
         run: |
