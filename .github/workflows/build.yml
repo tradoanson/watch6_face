@@ -60,6 +60,35 @@ jobs:
           apk=face/build/outputs/apk/debug/face-debug.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$apk"
           python tools/check_apk.py "$apk"
+      - name: Apply stable signing when explicitly configured
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        env:
+          KEYSTORE_B64: ${{ secrets.TRA_SON_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.TRA_SON_KEYSTORE_PASSWORD }}
+          KEY_PASS: ${{ secrets.TRA_SON_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.TRA_SON_KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$KEYSTORE_B64$KS_PASS$KEY_PASS$KEY_ALIAS" ]]; then
+            echo "No stable signing configured; debug candidate only"
+            exit 0
+          fi
+          : "${KEYSTORE_B64:?}" "${KS_PASS:?}" "${KEY_PASS:?}" "${KEY_ALIAS:?}"
+          umask 077
+          ks="$RUNNER_TEMP/tra-son-release.p12"
+          trap 'rm -f "$ks"' EXIT
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$ks"
+          signer="$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          for module in face provider phone; do
+            apk="$module/build/outputs/apk/debug/$module-debug.apk"
+            "$signer" sign --ks "$ks" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KS_PASS --key-pass env:KEY_PASS --out "$RUNNER_TEMP/$module-stable.apk" "$apk"
+            "$signer" verify --print-certs "$RUNNER_TEMP/$module-stable.apk" > "$RUNNER_TEMP/$module-cert.txt"
+            mv "$RUNNER_TEMP/$module-stable.apk" "$apk"
+            grep 'certificate SHA-256 digest:' "$RUNNER_TEMP/$module-cert.txt" > "$RUNNER_TEMP/$module-digest.txt"
+          done
+          diff "$RUNNER_TEMP/face-digest.txt" "$RUNNER_TEMP/provider-digest.txt"
+          diff "$RUNNER_TEMP/provider-digest.txt" "$RUNNER_TEMP/phone-digest.txt"
+          touch "$RUNNER_TEMP/stable-signing"
       - name: Assemble device acceptance bundle
         run: |
           set -euo pipefail
@@ -70,6 +99,7 @@ jobs:
           cp docs/DEVICE_ACCEPTANCE.md handover/README.md
           cp tools/install-device.ps1 tools/collect-device.ps1 handover/
           cp wff-validation.log handover/
+          if [[ -f "$RUNNER_TEMP/stable-signing" ]]; then echo stable > handover/SIGNING.txt; else echo debug > handover/SIGNING.txt; fi
           for apk in handover/*.apk; do
             "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$apk"
             "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk" >> handover/package-info.txt

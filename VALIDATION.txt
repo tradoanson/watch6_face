@@ -1,1 +1,1 @@
-CI #20 50573811202: Android build PASS, Windows helper FAIL with call depth overflow. PowerShell case-insensitive Adb wrapper shadowed adb command. Renamed wrapper Invoke-DeviceAdb; retained all mock tests. CI #21 pending. Physical device and stable release signing pending.
+CI #21 50574028878 PASS Android and Windows mock tests. Added opt-in stable signing on manual main workflow dispatch, secret-only key handling and certificate equality gate. CI #22 pending; stable key not provisioned, signing branch and real upgrades NOT RUN. Device acceptance pending.
