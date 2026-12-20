@@ -6,3 +6,5 @@ Chưa kiểm thử thiết bị thật. Debug APK có thể xung đột chữ k�
 
 ## Thời tiết và bản đồ
 Ô thời tiết và bản đồ hỗ trợ thêm nguồn biểu tượng đơn sắc, bên cạnh nguồn chữ. Trong Wearable > Tùy chỉnh, chọn nguồn thời tiết có nhiệt độ dạng chữ nếu có; chọn App shortcut/Google Maps cho ô bản đồ. Biểu tượng thời tiết không nhất thiết chứa nhiệt độ. Chưa xác nhận nguồn Samsung thực tế. Không cần cài thêm ứng dụng quản lý.
+
+Mặc định ô thời tiết dùng nguồn WFF trực tiếp khi complication để trống (EMPTY). Nhiệt độ theo đơn vị hệ thống, dấu * báo lỗi làm mới nhưng còn dữ liệu, dấu — khi không có dữ liệu. Có thể chọn nguồn chữ hoặc biểu tượng khác trong Wearable. Bản nâng cấp có thể giữ nguồn cũ; chọn Không/None để thử nguồn WFF. Cần bật vị trí và kiểm tra trên Watch6. Tham chiếu: https://developer.android.com/training/wearables/wff/weather

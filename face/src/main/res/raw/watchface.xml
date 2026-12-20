@@ -210,7 +210,7 @@
 </PartText>
 <ComplicationSlot slotId="6" x="70" y="328" width="85" height="35" supportedTypes="SHORT_TEXT MONOCHROMATIC_IMAGE EMPTY">
 <BoundingBox x="0" y="0" width="85" height="35"/>
-<DefaultProviderPolicy defaultSystemProvider="WEATHER" defaultSystemProviderType="SHORT_TEXT"/>
+<DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Complication type="SHORT_TEXT">
 <PartText x="0" y="0" width="85" height="35">
@@ -223,11 +223,25 @@
 </PartText>
 </Complication>
 <Complication type="EMPTY">
+<Condition>
+<Expressions>
+<Expression name="fresh_weather">[WEATHER.IS_AVAILABLE] &amp;&amp; ![WEATHER.IS_ERROR]</Expression>
+<Expression name="stale_weather">[WEATHER.IS_AVAILABLE]</Expression>
+</Expressions>
+<Compare expression="fresh_weather">
 <PartText x="0" y="0" width="85" height="35">
-<Text align="CENTER">
-<Font family="SYNC_TO_DEVICE" size="18" color="#FFFFFF">—</Font>
-</Text>
+<Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="22" color="#FFFFFF"><Template>%d°<Parameter expression="[WEATHER.TEMPERATURE]"/></Template></Font></Text>
 </PartText>
+</Compare>
+<Compare expression="stale_weather">
+<PartText x="0" y="0" width="85" height="35">
+<Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="20" color="#FFFFFF"><Template>%d°*<Parameter expression="[WEATHER.TEMPERATURE]"/></Template></Font></Text>
+</PartText>
+</Compare>
+<Default>
+<PartText x="0" y="0" width="85" height="35"><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="18" color="#FFFFFF">—</Font></Text></PartText>
+</Default>
+</Condition>
 </Complication>
 <Complication type="MONOCHROMATIC_IMAGE">
 <PartImage x="26" y="1" width="33" height="33">

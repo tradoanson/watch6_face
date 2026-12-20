@@ -34,3 +34,13 @@ for slot_id in ('6','8'):
     assert int(part.get('x'))+int(part.get('width'))<=int(slot.get('width'))
     assert int(part.get('y'))+int(part.get('height'))<=int(slot.get('height'))
 print('Weather and shortcut icon compatibility PASS')
+
+weather=scene.find("ComplicationSlot[@slotId='6']")
+assert weather.find('DefaultProviderPolicy').get('defaultSystemProvider')=='EMPTY'
+condition=weather.find("Complication[@type='EMPTY']/Condition")
+assert condition.find("Expressions/Expression[@name='fresh_weather']").text=='[WEATHER.IS_AVAILABLE] && ![WEATHER.IS_ERROR]'
+assert condition.find("Expressions/Expression[@name='stale_weather']").text=='[WEATHER.IS_AVAILABLE]'
+assert [c.get('expression') for c in condition.findall('Compare')]==['fresh_weather','stale_weather']
+assert all(c.find('.//Parameter').get('expression')=='[WEATHER.TEMPERATURE]' for c in condition.findall('Compare'))
+assert condition.find('Default//Font').text=='—'
+print('Native weather availability and stale-data fallback PASS')
