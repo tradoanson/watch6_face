@@ -60,6 +60,28 @@ jobs:
           apk=face/build/outputs/apk/debug/face-debug.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$apk"
           python tools/check_apk.py "$apk"
+      - name: Assemble device acceptance bundle
+        run: |
+          set -euo pipefail
+          mkdir -p handover
+          cp face/build/outputs/apk/debug/face-debug.apk handover/TRA-SON-Face.apk
+          cp provider/build/outputs/apk/debug/provider-debug.apk handover/TRA-SON-Watch-Provider.apk
+          cp phone/build/outputs/apk/debug/phone-debug.apk handover/TRA-SON-Phone.apk
+          cp docs/DEVICE_ACCEPTANCE.md handover/README.md
+          cp wff-validation.log handover/
+          for apk in handover/*.apk; do
+            "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$apk"
+            "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk" >> handover/package-info.txt
+          done
+          grep -q "package: name='vn.trason.hybrid' versionCode='9' versionName='0.9.0'" handover/package-info.txt
+          test "$(grep -c "package: name='vn.trason.provider' versionCode='9' versionName='0.9.0'" handover/package-info.txt)" = 2
+          printf '%s\n' "$GITHUB_SHA" > handover/COMMIT.txt
+          (cd handover && sha256sum *.apk > SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TRA-SON-v0.9.0-device-candidate
+          path: handover/
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: prototype-apk

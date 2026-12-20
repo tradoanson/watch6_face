@@ -1,1 +1,1 @@
-CI #16 50569644961 PASS all builds, signing identity, lunar and WFF regression. v0.6 candidate isolated ambient clock, static AOD assertions, validator pipefail, face version metadata 0.6.0. CI #17 pending. Physical rendering, memory and power NOT RUN.
+CI #17 50569897861 PASS all automated gates including AOD static check. v0.9.0 device candidate adds unified APK bundle, SHA256, package/version verification and device checklist. CI #18 pending. Device and measured power NOT RUN.
