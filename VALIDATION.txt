@@ -1,1 +1,1 @@
-CI #22 50574262237 PASS Android and Windows; stable signing skipped as expected on push. Added shared signing helper and disposable-key test with certificate equality, resource-only check and invalid-password rejection without modifying original APKs. CI #23 pending. Owner key and device upgrade tests pending.
+CI #23 50574893232 PASS Android, Windows and disposable-key signing. Owner-key signing skipped. Added owner setup and release gate documentation to bundle. CI #24 pending. Physical device acceptance, actual owner signing and production release variants remain pending.
