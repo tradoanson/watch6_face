@@ -14,3 +14,5 @@ CI sinh bảng âm lịch Việt Nam từ thuật toán UTC+7 hiện có cho 01/
 
 ## Pin S24
 WFF không có nguồn pin điện thoại trực tiếp đã được xác minh. Trước tiên kiểm tra nguồn Pin điện thoại trong Wearable; nếu có, chọn nguồn đó. Nếu không, mặt đồng hồ vẫn hoạt động độc lập và hiển thị —. Provider tùy chọn hiện có được khai báo làm nguồn ưu tiên nếu đã cài, không tự cài bất kỳ APK nào. Dữ liệu thực tế cần nguồn từ S24; không thay bằng pin đồng hồ hoặc giá trị giả. Khi cần, dùng hai APK bổ trợ đã có trong gói tùy chọn, không phải ứng dụng quản lý mặt đồng hồ. Nguồn đã chọn trước đó có thể được giữ khi nâng cấp.
+
+Khi dùng nguồn bổ trợ, Watch6 yêu cầu cập nhật complication ngay khi Data Layer nhận thay đổi pin, ngoài chu kỳ dự phòng 900 giây. Cần chọn đúng nguồn Pin điện thoại (không chọn Pin đồng hồ). Chưa đo độ trễ thực tế; hệ thống có thể trì hoãn cập nhật.
