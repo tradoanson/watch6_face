@@ -1,11 +1,11 @@
 param([Parameter(Mandatory=$true)][string]$WatchSerial,[Parameter(Mandatory=$true)][string]$PhoneSerial)
 $ErrorActionPreference='Stop'
 if($WatchSerial -eq $PhoneSerial){throw 'Serials must differ'}
-function Adb([string]$Serial,[string[]]$Arguments){
+function Invoke-DeviceAdb([string]$Serial,[string[]]$Arguments){
  & adb -s $Serial @Arguments
  if($LASTEXITCODE -ne 0){throw "ADB failed on $Serial"}
 }
-foreach($s in @($WatchSerial,$PhoneSerial)){Adb $s @('get-state')}
+foreach($s in @($WatchSerial,$PhoneSerial)){Invoke-DeviceAdb $s @('get-state')}
 $features=(& adb -s $WatchSerial shell pm list features | Out-String)
 if($LASTEXITCODE -ne 0 -or $features -notmatch 'android.hardware.type.watch'){throw 'Watch serial is not a watch'}
 $features=(& adb -s $PhoneSerial shell pm list features | Out-String)
@@ -17,7 +17,7 @@ foreach($name in $apks){
  $hash=(Get-FileHash $path -Algorithm SHA256).Hash
  if(-not ($manifest | Where-Object {$_ -match ('^'+$hash+'\s+\*?'+[regex]::Escape($name)+'$')})){throw "Checksum mismatch: $name"}
 }
-Adb $WatchSerial @('install','-r',(Join-Path $PSScriptRoot $apks[0]))
-Adb $WatchSerial @('install','-r',(Join-Path $PSScriptRoot $apks[1]))
-Adb $PhoneSerial @('install','-r',(Join-Path $PSScriptRoot $apks[2]))
+Invoke-DeviceAdb $WatchSerial @('install','-r',(Join-Path $PSScriptRoot $apks[0]))
+Invoke-DeviceAdb $WatchSerial @('install','-r',(Join-Path $PSScriptRoot $apks[1]))
+Invoke-DeviceAdb $PhoneSerial @('install','-r',(Join-Path $PSScriptRoot $apks[2]))
 Write-Host 'APK installation commands completed. Open phone app and select watch face manually.'

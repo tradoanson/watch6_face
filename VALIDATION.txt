@@ -1,1 +1,1 @@
-CI #19 50573033005 PASS bundle artifact 17344441399. Added Windows runner with PowerShell syntax and mocked ADB tests for install, checksum rejection and wrong-device rejection. CI #20 pending. Physical device and stable release signing remain pending.
+CI #20 50573811202: Android build PASS, Windows helper FAIL with call depth overflow. PowerShell case-insensitive Adb wrapper shadowed adb command. Renamed wrapper Invoke-DeviceAdb; retained all mock tests. CI #21 pending. Physical device and stable release signing pending.
