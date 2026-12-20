@@ -101,7 +101,7 @@
 </PartText>
 </Complication>
 </ComplicationSlot>
-<Group x="150" y="180" width="150" height="150">
+<Group name="hand_style_group" x="150" y="180" width="150" height="150">
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <ListConfiguration id="hand_style">
 <ListOption id="0">

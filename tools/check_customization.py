@@ -33,3 +33,5 @@ for folder in ("values","values-vi"):
     assert style.get("displayName") in names
     assert all(n.get("displayName") in names for n in style)
 print("Both hand styles and ambient isolation PASS")
+
+assert group.get("name")=="hand_style_group"
