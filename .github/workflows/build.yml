@@ -104,3 +104,11 @@ jobs:
           name: wff-validation-log
           path: wff-validation.log
           if-no-files-found: ignore
+
+  windows-helpers:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test installation helper with mocked ADB
+        shell: pwsh
+        run: ./tools/test-device-helpers.ps1

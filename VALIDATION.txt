@@ -1,1 +1,1 @@
-CI #18 50571363621 PASS v0.9.0 bundle artifact 17343676252; all APK checksums verified. Added Windows installation and local evidence helpers; next CI pending. Scripts not executed on physical devices. Stable release signing and functional device acceptance pending.
+CI #19 50573033005 PASS bundle artifact 17344441399. Added Windows runner with PowerShell syntax and mocked ADB tests for install, checksum rejection and wrong-device rejection. CI #20 pending. Physical device and stable release signing remain pending.
