@@ -1,2 +1,1 @@
-CI #3 50563319674: build and artifact PASS.
-CI #4 50563574124: official WFF validator FAIL: HH:mm violates timeFormatType. Corrected to hh:mm; formatted XML for diagnostic line numbers. CI #5 pending. APK signature and device validation not yet verified.
+CI #5 50563692180: WFF 2 validator PASS; Gradle build PASS; APK v2 signature PASS; resource-only assertion FAIL at line 6 (DEX or native library entry). Added resource-only packaging, zipalign and re-signing with existing debug key. Original strict check retained. CI #6 pending. Device test NOT RUN.
