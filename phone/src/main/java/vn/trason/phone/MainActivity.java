@@ -13,7 +13,7 @@ public class MainActivity extends Activity {
  l.addView(t);
  String[] names={"Zalo","Messenger","Google Messages","Samsung Messages"};
  String[] packages={"com.zing.zalo","com.facebook.orca","com.google.android.apps.messaging","com.samsung.android.messaging"};
- var prefs=getSharedPreferences("notifications",MODE_PRIVATE);
+ android.content.SharedPreferences prefs=getSharedPreferences("notifications",MODE_PRIVATE);
  for(int i=0;i<names.length;i++){String pkg=packages[i];CheckBox c=new CheckBox(this);c.setText(names[i]);c.setChecked(prefs.getBoolean(pkg,false));c.setOnCheckedChangeListener((v,on)->{prefs.edit().putBoolean(pkg,on).apply();NotificationRelay.clear(this);});l.addView(c);}
  Button grant=new Button(this);grant.setText("Cấp quyền truy cập thông báo");grant.setOnClickListener(v->startActivity(new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)));l.addView(grant);
  Button clear=new Button(this);clear.setText("Xóa nội dung trên đồng hồ");clear.setOnClickListener(v->NotificationRelay.clear(this));l.addView(clear);setContentView(l);
