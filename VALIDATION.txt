@@ -1,1 +1,1 @@
-CI #10 PASS lunar core and WFF. CI #11 50566825801 FAIL :provider:checkDebugAarMetadata because android.useAndroidX is not enabled. Enabled AndroidX in root gradle.properties; no tests removed. CI #12 pending. Provider and device not yet verified.
+CI #12 50567097918: AndroidX metadata resolved; lunar core, layout, WFF PASS; provider javac FAIL on three unhandled RemoteException calls. Centralized delivery with explicit RemoteException logging; no retries or fabricated data. CI #13 pending. Device NOT RUN.
