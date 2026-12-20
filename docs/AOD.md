@@ -1,0 +1,2 @@
+# v0.6 AOD candidate
+Active mode retains hybrid white design. Ambient mode hides all active elements and displays a separate centered gray 48px minute-only digital clock on black. No seconds or complication content visible. Static test checks isolation; Google WFF schema and actual device rendering pending. No measured power saving or burn-in guarantee. OS controls ambient scheduling and pixel shifting. Existing provider refresh policies unchanged; hiding content does not prove background updates stop.

@@ -29,6 +29,7 @@
 </Text>
 </PartText>
 <DigitalClock x="85" y="112" width="280" height="72">
+<Variant mode="AMBIENT" target="alpha" value="0"/>
 <TimeText x="0" y="0" width="280" height="72" format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER">
 <Font family="SYNC_TO_DEVICE" size="64" color="#FFFFFF"/>
 </TimeText>
@@ -260,5 +261,11 @@
 </PartText>
 </Complication>
 </ComplicationSlot>
+<DigitalClock x="85" y="190" width="280" height="70" alpha="0">
+<Variant mode="AMBIENT" target="alpha" value="255"/>
+<TimeText x="0" y="0" width="280" height="70" format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER">
+<Font family="SYNC_TO_DEVICE" size="48" color="#999999"/>
+</TimeText>
+</DigitalClock>
 </Scene>
 </WatchFace>

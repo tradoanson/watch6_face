@@ -21,6 +21,7 @@ jobs:
       - run: python tools/generate_assets.py
       - run: python tools/check_prototype.py
       - run: python tools/check_layout.py
+      - run: python tools/check_ambient.py
       - name: Test Vietnamese lunar calendar
         run: |
           mkdir -p "$RUNNER_TEMP/lunar-classes"
@@ -30,6 +31,7 @@ jobs:
         run: |
           curl --fail --location --retry 3 https://github.com/google/watchface/releases/download/release/wff-validator.jar -o "$RUNNER_TEMP/wff-validator.jar"
           echo "f5b3d8f762eda9b16afad9154893af0db97671938a7245c72aa18db754edbf00  $RUNNER_TEMP/wff-validator.jar" | sha256sum -c -
+          set -o pipefail
           java -jar "$RUNNER_TEMP/wff-validator.jar" 2 face/src/main/res/raw/watchface.xml 2>&1 | tee wff-validation.log
           if grep -Ei 'FAILED|SEVERE|NOT valid' wff-validation.log; then exit 1; fi
       - uses: gradle/actions/setup-gradle@v4

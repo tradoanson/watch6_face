@@ -1,1 +1,1 @@
-CI #15 50568853667 PASS all three APK builds, signing identity, lunar and WFF regression. v0.5 candidate adds WEATHER default and dedicated Maps tap provider; calendar NEXT_EVENT retained. CI #16 pending; device NOT RUN.
+CI #16 50569644961 PASS all builds, signing identity, lunar and WFF regression. v0.6 candidate isolated ambient clock, static AOD assertions, validator pipefail, face version metadata 0.6.0. CI #17 pending. Physical rendering, memory and power NOT RUN.
