@@ -23,7 +23,7 @@ for slot in scene.findall('ComplicationSlot'):
     assert all(hypot(a-225,b-225)<=220 for a in (x,x+w) for b in (y,y+h)), slot.get('slotId')
 date=scene.find("PartText[@y='85']/Text/Font/Template")
 assert date.text.strip()=='%02d/%02d/%04d'
-assert [p.get('expression') for p in date.findall('Parameter')]==['[DAY_OF_MONTH]','[MONTH]','[YEAR]']
+assert [p.get('expression') for p in date.findall('Parameter')]==['[DAY]','[MONTH]','[YEAR]']
 print('Circular slot bounds and separate date parameters PASS')
 
 for slot_id in ('6','8'):
@@ -51,3 +51,6 @@ assert battery.get('primaryProviderType')=='SHORT_TEXT'
 assert battery.get('defaultSystemProvider')=='EMPTY'
 assert battery.get('defaultSystemProviderType')=='EMPTY'
 print('Optional phone battery provider and safe empty fallback PASS')
+
+assert '[DAY_OF_MONTH]' not in Path(__file__).resolve().parents[1].joinpath('face/src/main/res/raw/watchface.xml').read_text()
+assert '[DAY_OF_MONTH]' not in Path(__file__).resolve().parents[1].joinpath('tools/generate_lunar_face.py').read_text()

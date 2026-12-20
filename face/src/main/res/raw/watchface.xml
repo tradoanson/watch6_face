@@ -34,7 +34,7 @@
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Text align="CENTER">
 <Font family="SYNC_TO_DEVICE" size="19" color="#FFFFFF">
-<Template>%02d/%02d/%04d<Parameter expression="[DAY_OF_MONTH]"/><Parameter expression="[MONTH]"/><Parameter expression="[YEAR]"/>
+<Template>%02d/%02d/%04d<Parameter expression="[DAY]"/><Parameter expression="[MONTH]"/><Parameter expression="[YEAR]"/>
 </Template>
 </Font>
 </Text>

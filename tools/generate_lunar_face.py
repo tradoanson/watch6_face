@@ -34,10 +34,10 @@ def part(parent,fmt=None,offset=0):
     else:
         template=ET.SubElement(f,'Template')
         template.text=fmt
-        ET.SubElement(template,'Parameter',expression=f'[DAY_OF_MONTH] + ({offset})')
+        ET.SubElement(template,'Parameter',expression=f'[DAY] + ({offset})')
 for i,((y,m,offset,lm,leap),a,b) in enumerate(segments):
     name=f'lunar_{i}'
-    ET.SubElement(exprs,'Expression',name=name).text=f'[YEAR] == {y} && [MONTH] == {m} && [DAY_OF_MONTH] >= {a} && [DAY_OF_MONTH] <= {b}'
+    ET.SubElement(exprs,'Expression',name=name).text=f'[YEAR] == {y} && [MONTH] == {m} && [DAY] >= {a} && [DAY] <= {b}'
     part(ET.SubElement(cond,'Compare',expression=name),f'%02d/{lm:02d}'+(' N' if leap else ''),offset)
 part(ET.SubElement(cond,'Default'))
 ET.indent(tree)
