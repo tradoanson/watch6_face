@@ -18,6 +18,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install Pillow==11.3.0
+      - name: Generate bounded native Vietnamese lunar calendar
+        run: |
+          mkdir -p "$RUNNER_TEMP/lunar-generator"
+          javac -d "$RUNNER_TEMP/lunar-generator" lunar/src/main/java/vn/trason/lunar/VietnameseLunar.java tools/GenerateLunarTable.java
+          java -cp "$RUNNER_TEMP/lunar-generator" GenerateLunarTable > "$RUNNER_TEMP/lunar.tsv"
+          python tools/generate_lunar_face.py "$RUNNER_TEMP/lunar.tsv"
       - run: python tools/generate_assets.py
       - run: python tools/check_prototype.py
       - run: python tools/check_wearable_metadata.py
