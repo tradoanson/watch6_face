@@ -1,1 +1,5 @@
-<WatchFaceInfo><Preview value="@drawable/preview"/><Category value="CATEGORY_EMPTY"/><AvailableInRetail value="true"/><Editable value="true"/></WatchFaceInfo>
+<WatchFaceInfo>
+    <Preview value="@drawable/preview" />
+    <Editable value="true" />
+    <MultipleInstancesAllowed value="true" />
+</WatchFaceInfo>
