@@ -5,7 +5,7 @@ root=ET.parse(Path(__file__).resolve().parents[1]/'face/src/main/res/raw/watchfa
 scene=root.find('Scene')
 clocks=scene.findall('.//AnalogClock')
 assert len(clocks)==2
-for hand in [h for clock in clocks for h in clock]
+for hand in [h for clock in clocks for h in clock]:
     if hand.tag not in ('HourHand','MinuteHand'): continue
     px=float(hand.get('x'))+float(hand.get('width'))*float(hand.get('pivotX'))
     py=float(hand.get('y'))+float(hand.get('height'))*float(hand.get('pivotY'))
