@@ -44,3 +44,10 @@ assert [c.get('expression') for c in condition.findall('Compare')]==['fresh_weat
 assert all(c.find('.//Parameter').get('expression')=='[WEATHER.TEMPERATURE]' for c in condition.findall('Compare'))
 assert condition.find('Default//Font').text=='—'
 print('Native weather availability and stale-data fallback PASS')
+
+battery=scene.find("ComplicationSlot[@slotId='4']/DefaultProviderPolicy")
+assert battery.get('primaryProvider')=='vn.trason.provider/vn.trason.provider.BatteryService'
+assert battery.get('primaryProviderType')=='SHORT_TEXT'
+assert battery.get('defaultSystemProvider')=='EMPTY'
+assert battery.get('defaultSystemProviderType')=='EMPTY'
+print('Optional phone battery provider and safe empty fallback PASS')

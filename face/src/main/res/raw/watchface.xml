@@ -156,6 +156,7 @@
 </PartText>
 <ComplicationSlot slotId="4" x="300" y="273" width="105" height="37" supportedTypes="SHORT_TEXT EMPTY">
 <BoundingBox x="0" y="0" width="105" height="37"/>
+<DefaultProviderPolicy primaryProvider="vn.trason.provider/vn.trason.provider.BatteryService" primaryProviderType="SHORT_TEXT" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Complication type="SHORT_TEXT">
 <PartText x="0" y="0" width="105" height="37">
